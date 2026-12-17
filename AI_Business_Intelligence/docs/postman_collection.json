@@ -1,0 +1,206 @@
+{
+ "info": {
+  "name": "AI BI API",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "variable": [
+  {
+   "key": "base",
+   "value": "http://127.0.0.1:8000"
+  },
+  {
+   "key": "token",
+   "value": ""
+  }
+ ],
+ "item": [
+  {
+   "name": "POST /auth/login",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Authorization",
+      "value": "Bearer {{token}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/auth/login",
+    "body": {
+     "mode": "raw",
+     "raw": "{\"username\": \"alice\", \"password\": \"secret1\"}"
+    }
+   }
+  },
+  {
+   "name": "POST /auth/register",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Authorization",
+      "value": "Bearer {{token}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/auth/register",
+    "body": {
+     "mode": "raw",
+     "raw": "{\"username\": \"alice\", \"password\": \"secret1\"}"
+    }
+   }
+  },
+  {
+   "name": "GET /datasets",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "Authorization",
+      "value": "Bearer {{token}}"
+     }
+    ],
+    "url": "{{base}}/datasets"
+   }
+  },
+  {
+   "name": "GET /analytics/summary",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "Authorization",
+      "value": "Bearer {{token}}"
+     }
+    ],
+    "url": "{{base}}/analytics/summary?dataset_id=1"
+   }
+  },
+  {
+   "name": "GET /analytics/products",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "Authorization",
+      "value": "Bearer {{token}}"
+     }
+    ],
+    "url": "{{base}}/analytics/products?dataset_id=1"
+   }
+  },
+  {
+   "name": "GET /analytics/regions",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "Authorization",
+      "value": "Bearer {{token}}"
+     }
+    ],
+    "url": "{{base}}/analytics/regions?dataset_id=1"
+   }
+  },
+  {
+   "name": "GET /analytics/monthly",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "Authorization",
+      "value": "Bearer {{token}}"
+     }
+    ],
+    "url": "{{base}}/analytics/monthly?dataset_id=1"
+   }
+  },
+  {
+   "name": "GET /ml/segments",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "Authorization",
+      "value": "Bearer {{token}}"
+     }
+    ],
+    "url": "{{base}}/ml/segments?dataset_id=1"
+   }
+  },
+  {
+   "name": "GET /ml/churn",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "Authorization",
+      "value": "Bearer {{token}}"
+     }
+    ],
+    "url": "{{base}}/ml/churn?dataset_id=1"
+   }
+  },
+  {
+   "name": "POST /predict",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Authorization",
+      "value": "Bearer {{token}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/predict",
+    "body": {
+     "mode": "raw",
+     "raw": "{\"dataset_id\": 1, \"months\": 3}"
+    }
+   }
+  },
+  {
+   "name": "POST /chat",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Authorization",
+      "value": "Bearer {{token}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/chat",
+    "body": {
+     "mode": "raw",
+     "raw": "{\"question\": \"Which region performed best?\", \"dataset_id\": 1}"
+    }
+   }
+  },
+  {
+   "name": "DELETE /datasets/1",
+   "request": {
+    "method": "DELETE",
+    "header": [
+     {
+      "key": "Authorization",
+      "value": "Bearer {{token}}"
+     }
+    ],
+    "url": "{{base}}/datasets/1"
+   }
+  }
+ ]
+}

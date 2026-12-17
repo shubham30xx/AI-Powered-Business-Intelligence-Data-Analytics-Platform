@@ -1,0 +1,19 @@
+services:
+  db:
+    image: mysql:8
+    environment: {MYSQL_ROOT_PASSWORD: password, MYSQL_DATABASE: business_intelligence}
+    healthcheck: {test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-ppassword"], interval: 5s, retries: 30}
+    volumes: [dbdata:/var/lib/mysql]
+  backend:
+    build: .
+    command: uvicorn backend.main:app --host 0.0.0.0 --port 8000
+    environment: {DATABASE_URL: "mysql+pymysql://root:password@db/business_intelligence", SECRET_KEY: "${SECRET_KEY:-change-me}", LLM_API_KEY: "${LLM_API_KEY:-}"}
+    ports: ["8000:8000"]
+    depends_on: {db: {condition: service_healthy}}
+  frontend:
+    build: .
+    command: streamlit run frontend/dashboard.py --server.port 8501 --server.address 0.0.0.0
+    environment: {API_URL: "http://backend:8000"}
+    ports: ["8501:8501"]
+    depends_on: [backend]
+volumes: {dbdata: {}}

@@ -1,0 +1,4 @@
+2026-12-17 15:45:30,624 ERROR ETL failed for superstore_sample.csv: Missing required columns: ['Customer ID']
+2026-12-17 15:45:34,920 ERROR ETL failed for superstore_sample.csv: Missing required columns: ['Customer ID']
+2026-12-17 15:45:54,852 INFO Dataset 1: total=9994 loaded=9993 rejected=1
+2026-12-17 15:51:29,637 INFO Dataset 2: total=9994 loaded=9993 rejected=1
